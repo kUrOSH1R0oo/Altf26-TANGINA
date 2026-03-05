@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUP Portal - Enrollment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="dashboard-container active">
+      <!-- Sidebar -->
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+              <img src="{{ url_for('static', filename='images/logo88x88pup.png') }}" alt="PUP" />
+            </div>
+            <div class="sidebar-logo-text">
+              <strong>PUP</strong> Student Portal
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="userInitials">OP</div>
+          <div class="user-name" id="displayName">Optimus Prime</div>
+          <div class="user-number" id="displayNumber">2024-00123-SM-0</div>
+        </div>
+        <div class="sidebar-nav">
+          <a class="nav-item" href="{{ url_for('dashboard') }}"> Home </a>
+          <a class="nav-item active" href="{{ url_for('enrollment') }}"> Enrollment </a>
+          <a class="nav-item" href="{{ url_for('account_info') }}"> Account Info </a>
+          <a class="nav-item" href="{{ url_for('courses') }}"> Courses </a>
+          <a class="nav-item" href="{{ url_for('grades') }}"> Grades </a>
+          <a class="nav-item" href="{{ url_for('inbox') }}"> Inbox </a>
+          <a class="nav-item" href="{{ url_for('compose_message') }}"> Compose Message </a>
+        </div>
+<!-- LOG OUT BUTTON -->
+        <form action="{{ url_for('logout') }}" method="GET" style="display:inline;">
+    <button type="submit" class="logout-btn">Log Out</button>
+</form>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <h1 class="page-title">Enrollment</h1>
+          <span class="header-date" id="currentDate"></span>
+        </header>
+
+        <!-- ENROLLMENT SECTION -->
+        <section class="content-section active">
+          <div class="card">
+            <div class="card-header">Enrollment Status</div>
+            <div class="card-body">
+              <div class="enrollment-status">
+                <span class="enrollment-status-text">Status:</span>
+                <span class="status-badge status-enrolled">OFFICIALLY ENROLLED</span>
+              </div>
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-label">Program</div>
+                  <div class="info-value" id="enrollProgram">
+                    Bachelor of Science in Information Technology
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Year Level</div>
+                  <div class="info-value" id="enrollYear">2nd Year</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Section</div>
+                  <div class="info-value" id="enrollSection">BSIT 2-1</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Units Allowed</div>
+                  <div class="info-value" id="enrollUnits">23 Units</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Semester</div>
+                  <div class="info-value" id="enrollSemester">
+                    2nd Semester, A.Y. 2025-2026
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Campus</div>
+                  <div class="info-value" id="enrollCampus">
+                    Branch Campus - Santa Maria Bulacan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Enrolled Subjects</div>
+            <div class="card-body">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Description</th>
+                    <th>Units</th>
+                    <th>Schedule</th>
+                    <th>Room</th>
+                  </tr>
+                </thead>
+                <tbody id="enrolledSubjectsTable">
+                  <tr>
+                    <td>COSC 101</td>
+                    <td>Introduction to Computing</td>
+                    <td>3</td>
+                    <td>M/W 10:00-11:30 AM</td>
+                    <td>Room 301</td>
+                  </tr>
+                  <tr>
+                    <td>MATH 101</td>
+                    <td>College Algebra</td>
+                    <td>3</td>
+                    <td>T/TH 1:00-2:30 PM</td>
+                    <td>Room 205</td>
+                  </tr>
+                  <tr>
+                    <td>ENG 101</td>
+                    <td>English Communication</td>
+                    <td>3</td>
+                    <td>M/W 2:00-3:30 PM</td>
+                    <td>Room 102</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUP Portal - Login</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+  </head>
+  <body>
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginPage">
+      <div class="bg-layer" id="bgMain"></div>
+      <div class="bg-blur" id="bgBlur"></div>
+      <div class="login-box">
+        <div class="login-header">
+          <div class="login-logo">
+            <img
+              src="{{ url_for('static', filename='images/logo88x88pup.png') }}"
+              alt="PUP"
+            />
+          </div>
+          <h1 class="login-title" id="universityTitle">
+            Polytechnic University of the Philippines
+          </h1>
+          <p class="login-subtitle">Academic Information System</p>
+        </div>
+        <form id="loginForm" method="POST" action="{{ url_for('login') }}">
+          <div class="form-group">
+            <label class="form-label" for="studentNumber">Username</label>
+            <input
+              type="text"
+              class="form-input"
+              id="studentNumber"
+              name="studentNumber"
+              placeholder="Enter your username"
+              required
+            />
+          </div>
+          <div class="form-group password-wrapper">
+            <label class="form-label" for="password">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+            <span class="toggle-eye" onclick="togglePassword()">👁</span>
+          </div>
+          <button type="submit" class="login-btn">Log In</button>
+        </form>
+        <div class="login-footer">
+          <p>Forgot your password? <a href="#">Reset Now.</a></p>
+          <p style="margin-top: 10px">The Country's 1st Polytechnic U</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

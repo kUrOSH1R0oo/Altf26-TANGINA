@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUP Portal - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="dashboard-container active">
+      <!-- Sidebar -->
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+              <img src="{{ url_for('static', filename='images/logo88x88pup.png') }}" alt="PUP" />
+            </div>
+            <div class="sidebar-logo-text">
+              <strong>PUP</strong> Student Portal
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="userInitials">OP</div>
+          <div class="user-name" id="displayName">Optimus Prime</div>
+          <div class="user-number" id="displayNumber">2024-00123-SM-0</div>
+        </div>
+        <div class="sidebar-nav">
+          <a class="nav-item active" href="{{ url_for('dashboard') }}"> Home </a>
+          <a class="nav-item" href="{{ url_for('enrollment') }}"> Enrollment </a>
+          <a class="nav-item" href="{{ url_for('account_info') }}"> Account Info </a>
+          <a class="nav-item" href="{{ url_for('courses') }}"> Courses </a>
+          <a class="nav-item" href="{{ url_for('grades') }}"> Grades </a>
+          <a class="nav-item" href="{{ url_for('inbox') }}"> Inbox </a>
+          <a class="nav-item" href="{{ url_for('compose_message') }}"> Compose Message </a>
+        </div>
+<!-- LOG OUT BUTTON -->
+        <form action="{{ url_for('logout') }}" method="GET" style="display:inline;">
+    <button type="submit" class="logout-btn">Log Out</button>
+</form>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <h1 class="page-title">Home</h1>
+          <span class="header-date" id="currentDate"></span>
+        </header>
+
+        <!-- HOME SECTION -->
+        <section class="content-section active">
+          <div class="welcome-banner">
+            <h2 class="welcome-title">
+              Welcome, <span id="welcomeName">Optimus</span>!
+            </h2>
+            <p class="welcome-subtitle">
+              Stay updated with your academic progress and announcements.
+            </p>
+          </div>
+
+          <div class="quick-stats">
+            <div class="stat-card">
+              <div class="stat-number" id="statUnits">21</div>
+              <div class="stat-label">Units Enrolled</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="statGwa">1.50</div>
+              <div class="stat-label">Current GWA</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="statMessages">3</div>
+              <div class="stat-label">New Messages</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Announcements</div>
+            <div class="card-body">
+              <div class="announcement-item">
+                <div class="announcement-title">
+                  Enrollment for 2nd Semester is now open
+                </div>
+                <div class="announcement-date">Posted: May 15, 2025</div>
+              </div>
+              <div class="announcement-item">
+                <div class="announcement-title">
+                  Midterm Examination Schedule Released
+                </div>
+                <div class="announcement-date">Posted: September 11, 2001</div>
+              </div>
+              <div class="announcement-item">
+                <div class="announcement-title">Megatron arrived on Earth</div>
+                <div class="announcement-date">Posted: November 1, 1969</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

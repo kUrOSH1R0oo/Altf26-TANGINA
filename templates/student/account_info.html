@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUP Portal - Account Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="dashboard-container active">
+      <!-- Sidebar -->
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+              <img src="{{ url_for('static', filename='images/logo88x88pup.png') }}" alt="PUP" />
+            </div>
+            <div class="sidebar-logo-text">
+              <strong>PUP</strong> Student Portal
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="userInitials">OP</div>
+          <div class="user-name" id="displayName">Optimus Prime</div>
+          <div class="user-number" id="displayNumber">2024-00123-SM-0</div>
+        </div>
+        <div class="sidebar-nav">
+          <a class="nav-item" href="{{ url_for('dashboard') }}"> Home </a>
+          <a class="nav-item" href="{{ url_for('enrollment') }}"> Enrollment </a>
+          <a class="nav-item active" href="{{ url_for('account_info') }}"> Account Info </a>
+          <a class="nav-item" href="{{ url_for('courses') }}"> Courses </a>
+          <a class="nav-item" href="{{ url_for('grades') }}"> Grades </a>
+          <a class="nav-item" href="{{ url_for('inbox') }}"> Inbox </a>
+          <a class="nav-item" href="{{ url_for('compose_message') }}"> Compose Message </a>
+        </div>
+<!-- LOG OUT BUTTON -->
+        <form action="{{ url_for('logout') }}" method="GET" style="display:inline;">
+    <button type="submit" class="logout-btn">Log Out</button>
+</form>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <h1 class="page-title">Account Information</h1>
+          <span class="header-date" id="currentDate"></span>
+        </header>
+
+        <!-- ACCOUNT INFO SECTION -->
+        <section class="content-section active">
+          <div class="card">
+            <div class="card-header">Personal Information</div>
+            <div class="card-body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-label">Full Name</div>
+                  <div class="info-value" id="accountName">Optimus Prime</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Student Number</div>
+                  <div class="info-value" id="accountNumber">2024-00123-SM-0</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Email Address</div>
+                  <div class="info-value" id="accountEmail">
+                    optimusprime@iskolarngbayan.pup.edu.ph
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Contact Number</div>
+                  <div class="info-value" id="accountPhone">09XX-XXX-XXXX</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Date of Birth</div>
+                  <div class="info-value" id="accountBirthday">January 1, 2003</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Gender</div>
+                  <div class="info-value" id="accountGender">Male</div>
+                </div>
+                <div class="info-item" style="grid-column: 1 / -1">
+                  <div class="info-label">Address</div>
+                  <div class="info-value" id="accountAddress">
+                    123 Bakal Street, Barangay Tanso, Cybertron City
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Academic Information</div>
+            <div class="card-body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-label">College</div>
+                  <div class="info-value" id="accountCollege">
+                    (Regular) College Student
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Program</div>
+                  <div class="info-value" id="accountProgram">
+                    Bachelor of Science in Information Technology
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Year Admitted</div>
+                  <div class="info-value" id="accountYearAdmitted">2024</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Expected Graduation</div>
+                  <div class="info-value" id="accountExpectedGrad">2028</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

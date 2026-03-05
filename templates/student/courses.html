@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUP Portal - Courses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="dashboard-container active">
+      <!-- Sidebar -->
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+              <img src="{{ url_for('static', filename='images/logo88x88pup.png') }}" alt="PUP" />
+            </div>
+            <div class="sidebar-logo-text">
+              <strong>PUP</strong> Student Portal
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="userInitials">OP</div>
+          <div class="user-name" id="displayName">Optimus Prime</div>
+          <div class="user-number" id="displayNumber">2024-00123-SM-0</div>
+        </div>
+        <div class="sidebar-nav">
+          <a class="nav-item" href="{{ url_for('dashboard') }}"> Home </a>
+          <a class="nav-item" href="{{ url_for('enrollment') }}"> Enrollment </a>
+          <a class="nav-item" href="{{ url_for('account_info') }}"> Account Info </a>
+          <a class="nav-item active" href="{{ url_for('courses') }}"> Courses </a>
+          <a class="nav-item" href="{{ url_for('grades') }}"> Grades </a>
+          <a class="nav-item" href="{{ url_for('inbox') }}"> Inbox </a>
+          <a class="nav-item" href="{{ url_for('compose_message') }}"> Compose Message </a>
+        </div>
+<!-- LOG OUT BUTTON -->
+        <form action="{{ url_for('logout') }}" method="GET" style="display:inline;">
+    <button type="submit" class="logout-btn">Log Out</button>
+</form>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <h1 class="page-title">Courses</h1>
+          <span class="header-date" id="currentDate"></span>
+        </header>
+
+        <!-- COURSES SECTION -->
+        <section class="content-section active">
+          <div class="card">
+            <div class="card-header">My Courses - Current Semester</div>
+            <div class="card-body">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Description</th>
+                    <th>Units</th>
+                    <th>Instructor</th>
+                    <th>Schedule</th>
+                  </tr>
+                </thead>
+                <tbody id="coursesTable">
+                  <tr>
+                    <td>COSC 101</td>
+                    <td>Introduction to Computing</td>
+                    <td>3</td>
+                    <td>Prof. Bumblebee</td>
+                    <td>M/W 10:00-11:30 AM</td>
+                  </tr>
+                  <tr>
+                    <td>MATH 101</td>
+                    <td>College Algebra</td>
+                    <td>3</td>
+                    <td>Prof. Ratchet</td>
+                    <td>T/TH 1:00-2:30 PM</td>
+                  </tr>
+                  <tr>
+                    <td>ENG 101</td>
+                    <td>English Communication</td>
+                    <td>3</td>
+                    <td>Prof. Ironhide</td>
+                    <td>M/W 2:00-3:30 PM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Course Schedule Overview</div>
+            <div class="card-body">
+              <div class="info-grid">
+                <div class="info-item">
+                  <div class="info-label">Monday</div>
+                  <div class="info-value">COSC 101 (10:00-11:30 AM), ENG 101 (2:00-3:30 PM)</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Tuesday</div>
+                  <div class="info-value">MATH 101 (1:00-2:30 PM)</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Wednesday</div>
+                  <div class="info-value">COSC 101 (10:00-11:30 AM), ENG 101 (2:00-3:30 PM)</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Thursday</div>
+                  <div class="info-value">MATH 101 (1:00-2:30 PM)</div>
+                </div>
+                <div class="info-item">
+                  <div class="info-label">Friday</div>
+                  <div class="info-value">No Classes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

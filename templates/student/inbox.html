@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PUP Portal - Inbox</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="dashboard-container active">
+      <!-- Sidebar -->
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+              <img src="{{ url_for('static', filename='images/logo88x88pup.png') }}" alt="PUP" />
+            </div>
+            <div class="sidebar-logo-text">
+              <strong>PUP</strong> Student Portal
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-user">
+          <div class="user-avatar" id="userInitials">OP</div>
+          <div class="user-name" id="displayName">Optimus Prime</div>
+          <div class="user-number" id="displayNumber">2024-00123-SM-0</div>
+        </div>
+        <div class="sidebar-nav">
+          <a class="nav-item" href="{{ url_for('dashboard') }}"> Home </a>
+          <a class="nav-item" href="{{ url_for('enrollment') }}"> Enrollment </a>
+          <a class="nav-item" href="{{ url_for('account_info') }}"> Account Info </a>
+          <a class="nav-item" href="{{ url_for('courses') }}"> Courses </a>
+          <a class="nav-item" href="{{ url_for('grades') }}"> Grades </a>
+          <a class="nav-item active" href="{{ url_for('inbox') }}"> Inbox </a>
+          <a class="nav-item" href="{{ url_for('compose_message') }}"> Compose Message </a>
+        </div>
+<!-- LOG OUT BUTTON -->
+        <form action="{{ url_for('logout') }}" method="GET" style="display:inline;">
+    <button type="submit" class="logout-btn">Log Out</button>
+</form>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <h1 class="page-title">Inbox</h1>
+          <span class="header-date" id="currentDate"></span>
+        </header>
+
+        <!-- INBOX SECTION -->
+        <section class="content-section active">
+          <div class="card">
+            <div class="card-header">Inbox Messages</div>
+            <div class="card-body" style="padding: 0">
+              <ul class="message-list" id="inboxList">
+                <li class="message-item">
+                  <div class="message-header">
+                    <span class="message-sender">System Administrator</span>
+                    <span class="message-date">Jan 1, 2025</span>
+                  </div>
+                  <div class="message-subject">
+                    Welcome to PUP Student Portal
+                  </div>
+                  <div class="message-preview">
+                    Welcome to the PUP Student Information System. You can view
+                    your enrollment status, grades, and more...
+                  </div>
+                </li>
+                <li class="message-item">
+                  <div class="message-header">
+                    <span class="message-sender">Office of the Registrar</span>
+                    <span class="message-date">Feb 14, 2025</span>
+                  </div>
+                  <div class="message-subject">
+                    Enrollment Reminder
+                  </div>
+                  <div class="message-preview">
+                    This is a reminder to complete your enrollment for the upcoming semester. Deadline is on...
+                  </div>
+                </li>
+                <li class="message-item">
+                  <div class="message-header">
+                    <span class="message-sender">Academic Dean</span>
+                    <span class="message-date">Feb 20, 2025</span>
+                  </div>
+                  <div class="message-subject">
+                    Dean's List Announcement
+                  </div>
+                  <div class="message-preview">
+                    Congratulations! You have been included in the Dean's List for your outstanding academic performance...
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
